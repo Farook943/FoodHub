@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>FoodHub Registration</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#f8f9fa,#e9ecef);
+    text-align: center;
+    margin: 0;
+}
+
+.navbar{
+    background-color: #ff6600;
+    padding: 15px;
+}
+
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.register-box{
+    background: white;
+    width: 450px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+}
+
+input{
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button{
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover{
+    background-color: #e65c00;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+</div>
+
+<div class="register-box">
+
+    <h1>🍔 FoodHub Registration</h1>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Enter Name"
+               required>
+
+        <br>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Enter Email"
+               required>
+
+        <br>
+
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Enter Password"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

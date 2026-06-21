@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>FoodHub Menu</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    text-align: center;
+    margin: 0;
+}
+
+h1{
+    color: #ff6600;
+}
+
+.food-card{
+    background-color: white;
+    width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+}
+
+.btn{
+    background-color: #ff6600;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.btn:hover{
+    background-color: #e65c00;
+}
+.food-card img{
+    width: 250px;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.navbar{
+    background-color: #ff6600;
+    padding: 15px;
+}
+
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.food-card{
+    background-color: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+}
+
+.food-card{
+    background-color: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+    transition: transform 0.3s;
+}
+
+.food-card:hover{
+    transform: translateY(-10px);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/menu">Menu</a>
+    <a href="/cart">Cart</a>
+    <a href="/orders">Orders</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<h1 style="color:#ff6600;">
+    🍔 FOODHUB
+</h1>
+
+<h2>
+    Delicious Food Delivered Fast 🚀
+</h2>
+
+<form action="/menu" method="get">
+
+    <input type="text"
+           name="keyword"
+           placeholder="Search food..."
+           style="padding:10px; width:250px;">
+
+    <button type="submit"
+            class="btn">
+        Search
+    </button>
+
+</form>
+
+<br>
+
+<br>
+
+<a class="btn" href="/menu">All</a>
+
+<a class="btn" href="/menu?category=Fast Food">
+    Fast Food
+</a>
+
+<a class="btn" href="/menu?category=Chinese">
+    Chinese
+</a>
+
+<a class="btn" href="/menu?category=Dessert">
+    Dessert
+</a>
+
+<a class="btn" href="/menu?category=Drinks">
+    Drinks
+</a>
+
+<a class="btn" href="/menu?category=Italian">
+    Italian
+</a>
+
+<br><br>
+
+<div class="container">
+
+<div class="food-card" th:each="food : ${foods}">
+
+    <img th:if="${food.foodName == 'Burger'}"
+     src="/images/burger.jpg">
+
+<img th:if="${food.foodName == 'Pizza'}"
+     src="/images/pizza.jpg">
+
+<img th:if="${food.foodName == 'Coke'}"
+     src="/images/coke.jpg">
+
+<img th:if="${food.foodName == 'Chicken Biryani'}"
+     src="/images/biryani.jpg">
+
+<img th:if="${food.foodName == 'French Fries'}"
+     src="/images/fries.jpg">
+
+<img th:if="${food.foodName == 'Hot Dog'}"
+     src="/images/hotdog.jpg">
+
+<img th:if="${food.foodName == 'Pasta'}"
+     src="/images/pasta.jpg">
+
+<img th:if="${food.foodName == 'Sandwich'}"
+     src="/images/sandwich.jpg">
+
+<img th:if="${food.foodName == 'Fried Chicken'}"
+     src="/images/friedchicken.jpg">
+
+<img th:if="${food.foodName == 'Shawarma'}"
+     src="/images/shawarma.jpg">
+
+<img th:if="${food.foodName == 'Ice Cream'}"
+     src="/images/icecream.jpg">
+
+<img th:if="${food.foodName == 'Donut'}"
+     src="/images/donut.jpg">
+
+<img th:if="${food.foodName == 'Coffee'}"
+     src="/images/coffee.jpg">
+
+<img th:if="${food.foodName == 'Noodles'}"
+     src="/images/noodles.jpg">
+
+<img th:if="${food.foodName == 'Momos'}"
+     src="/images/momos.jpg">
+
+<h2 th:text="${food.foodName}"></h2>
+    <p>
+        Price: ₹<span th:text="${food.price}"></span>
+    </p>
+
+    <p th:text="${food.category}"></p>
+
+    <a class="btn" th:href="@{/add-to-cart/{id}(id=${food.id})}">
+    Add To Cart
+</a>
+
+    <hr>
+
+</div>
+
+</div>
+
+</body>
+</html>

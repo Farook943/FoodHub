@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>FoodHub Orders</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#f8f9fa,#e9ecef);
+    text-align: center;
+    margin: 0;
+}
+
+.navbar{
+    background-color: #ff6600;
+    padding: 15px;
+}
+
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.order-card{
+    background: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+    transition: transform 0.3s;
+}
+
+.order-card:hover{
+    transform: translateY(-10px);
+}
+ 
+.price{
+    color: #ff6600;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.order-card img{
+    width:250px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/menu">Menu</a>
+    <a href="/cart">Cart</a>
+    <a href="/orders">Orders</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<h1>📦 Order History</h1>
+
+<div class="container">
+
+    <div class="order-card" th:each="order : ${orders}">
+    
+    <img th:if="${order.foodName == 'Burger'}"
+     src="/images/burger.jpg">
+
+<img th:if="${order.foodName == 'Pizza'}"
+     src="/images/pizza.jpg">
+
+<img th:if="${order.foodName == 'Coke'}"
+     src="/images/coke.jpg">
+
+<img th:if="${order.foodName == 'Chicken Biryani'}"
+     src="/images/biryani.jpg">
+
+<img th:if="${order.foodName == 'French Fries'}"
+     src="/images/fries.jpg">
+
+<img th:if="${order.foodName == 'Hot Dog'}"
+     src="/images/hotdog.jpg">
+
+<img th:if="${order.foodName == 'Pasta'}"
+     src="/images/pasta.jpg">
+
+<img th:if="${order.foodName == 'Sandwich'}"
+     src="/images/sandwich.jpg">
+
+<img th:if="${order.foodName == 'Fried Chicken'}"
+     src="/images/friedchicken.jpg">
+
+<img th:if="${order.foodName == 'Shawarma'}"
+     src="/images/shawarma.jpg">
+
+<img th:if="${order.foodName == 'Ice Cream'}"
+     src="/images/icecream.jpg">
+
+<img th:if="${order.foodName == 'Donut'}"
+     src="/images/donut.jpg">
+
+<img th:if="${order.foodName == 'Coffee'}"
+     src="/images/coffee.jpg">
+
+<img th:if="${order.foodName == 'Noodles'}"
+     src="/images/noodles.jpg">
+
+<img th:if="${order.foodName == 'Momos'}"
+     src="/images/momos.jpg">
+
+        <h2 th:text="${order.foodName}"></h2>
+
+        <p class="price">
+            ₹<span th:text="${order.price}"></span>
+        </p>
+
+        <p>
+            Quantity:
+            <span th:text="${order.quantity}"></span>
+        </p>
+
+        <p style="color:green;font-weight:bold;">
+            Order Placed ✅
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

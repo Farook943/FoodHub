@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Registration Successful</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#f8f9fa,#e9ecef);
+    text-align: center;
+    margin: 0;
+}
+
+.navbar{
+    background-color: #ff6600;
+    padding: 15px;
+}
+
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.success-box{
+    background: white;
+    width: 500px;
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+}
+
+h1{
+    color: #28a745;
+}
+
+.btn{
+    background-color: #ff6600;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    margin: 10px;
+    display: inline-block;
+}
+
+.btn:hover{
+    background-color: #e65c00;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+</div>
+
+<div class="success-box">
+
+    <h1>✅ Registration Successful</h1>
+
+    <p>
+        User saved successfully in MySQL Database.
+    </p>
+
+    <a class="btn" href="/login">
+        Login Now
+    </a>
+
+    <a class="btn" href="/register">
+        Register Another User
+    </a>
+
+</div>
+
+</body>
+</html>

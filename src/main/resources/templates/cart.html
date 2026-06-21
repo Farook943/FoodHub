@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>FoodHub Cart</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#f8f9fa,#e9ecef);
+    text-align: center;
+    margin: 0;
+}
+
+.navbar{
+    background-color: #ff6600;
+    padding: 15px;
+}
+
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cart-card{
+    background: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px lightgray;
+    transition: transform 0.3s;
+}
+
+.cart-card:hover{
+    transform: translateY(-10px);
+}
+
+.btn{
+    background-color: #ff6600;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.btn:hover{
+    background-color: #e65c00;
+}
+
+.qty-btn{
+    text-decoration: none;
+    font-size: 20px;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.cart-card img{
+    width:250px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/menu">Menu</a>
+    <a href="/cart">Cart</a>
+    <a href="/orders">Orders</a>
+    <a href="/logout">Logout</a>
+</div>
+<h1>🛒 Shopping Cart</h1>
+
+<div class="container">
+
+<div class="cart-card" th:each="item : ${cartItems}">
+
+<img th:if="${item.foodName == 'Burger'}"
+     src="/images/burger.jpg">
+
+<img th:if="${item.foodName == 'Pizza'}"
+     src="/images/pizza.jpg">
+
+<img th:if="${item.foodName == 'Coke'}"
+     src="/images/coke.jpg">
+
+<img th:if="${item.foodName == 'Chicken Biryani'}"
+     src="/images/biryani.jpg">
+
+<img th:if="${item.foodName == 'French Fries'}"
+     src="/images/fries.jpg">
+
+<img th:if="${item.foodName == 'Hot Dog'}"
+     src="/images/hotdog.jpg">
+
+<img th:if="${item.foodName == 'Pasta'}"
+     src="/images/pasta.jpg">
+
+<img th:if="${item.foodName == 'Sandwich'}"
+     src="/images/sandwich.jpg">
+
+<img th:if="${item.foodName == 'Fried Chicken'}"
+     src="/images/friedchicken.jpg">
+
+<img th:if="${item.foodName == 'Shawarma'}"
+     src="/images/shawarma.jpg">
+
+<img th:if="${item.foodName == 'Ice Cream'}"
+     src="/images/icecream.jpg">
+
+<img th:if="${item.foodName == 'Donut'}"
+     src="/images/donut.jpg">
+
+<img th:if="${item.foodName == 'Coffee'}"
+     src="/images/coffee.jpg">
+
+<img th:if="${item.foodName == 'Noodles'}"
+     src="/images/noodles.jpg">
+
+<img th:if="${item.foodName == 'Momos'}"
+     src="/images/momos.jpg">
+
+    <h2 th:text="${item.foodName}"></h2>
+
+    <p>
+        Price: ₹<span th:text="${item.price}"></span>
+    </p>
+
+    <p>
+        Quantity:
+        <a class="qty-btn"
+           th:href="@{/decrease-quantity/{id}(id=${item.id})}">
+            -
+        </a>
+
+        <span th:text="${item.quantity}"></span>
+
+        <a class="qty-btn"
+           th:href="@{/increase-quantity/{id}(id=${item.id})}">
+            +
+        </a>
+    </p>
+
+    <br>
+
+    <a class="btn"
+       th:href="@{/place-order/{id}(id=${item.id})}">
+        Place Order
+    </a>
+
+    <br><br>
+
+    <a class="btn"
+       th:href="@{/remove-cart-item/{id}(id=${item.id})}">
+        Remove
+    </a>
+
+</div>
+
+</div>
+
+<h2 style="color:#ff6600;">
+    💰 Total Price:
+    ₹<span th:text="${totalPrice}"></span>
+</h2>
+
+</body>
+</html>
